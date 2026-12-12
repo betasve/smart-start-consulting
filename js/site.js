@@ -70,6 +70,8 @@ document.addEventListener('DOMContentLoaded', function () {
             gtag('event', 'book_call', { button_location: lastBookingButton });
             // LinkedIn conversion, sent only with marketing consent (see js/consent.js)
             if (window.linkedinConversion) window.linkedinConversion('book_call');
+            // Cookie-free count, sent for every visitor (see js/visits.js)
+            if (window.countEvent) window.countEvent('book_call');
         }
         Cal('on', { action: 'bookingSuccessfulV2', callback: onBooked });
         Cal('on', { action: 'bookingSuccessful', callback: onBooked });
@@ -83,6 +85,7 @@ document.addEventListener('DOMContentLoaded', function () {
             loadCal();
             Cal('modal', { calLink: CAL_LINK, config: { layout: 'month_view' } });
             gtag('event', 'book_call_click', { button_location: lastBookingButton });
+            if (window.countEvent) window.countEvent('book_call_click');
         });
     });
 

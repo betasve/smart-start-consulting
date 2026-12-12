@@ -19,6 +19,11 @@ document.addEventListener('DOMContentLoaded', function () {
         if (window.linkedinConversion) window.linkedinConversion(name);
     }
 
+    // Cookie-free count of the same event, sent for every visitor (see js/visits.js)
+    function count(name) {
+        if (window.countEvent) window.countEvent(name);
+    }
+
     // Contact forms: send in the background and show the result next to the form
     document.querySelectorAll('form[action^="https://formspree.io/"]').forEach(function (form) {
         var button = form.querySelector('button[type="submit"]');
@@ -43,6 +48,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             linkedin('generate_lead');
+            count('generate_lead');
 
             // GA isn't loaded without analytics consent: nothing to wait for
             if (!window.google_tag_manager) return submit();
@@ -77,6 +83,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 showStatus(text.sent, 'success');
                 gtag('event', 'generate_lead', { form_location: page, submit_method: 'inline' });
                 linkedin('generate_lead');
+                count('generate_lead');
                 button.disabled = false;
             }).catch(function () {
                 showStatus(text.failed, 'error');
@@ -99,6 +106,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (method) {
             gtag('event', 'contact_click', { method: method });
             linkedin('contact_click');
+            count('contact_click/' + method);
         }
     });
 });
